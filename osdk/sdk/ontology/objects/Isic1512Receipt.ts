@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1512SchemeEntry } from './Isic1512SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaterialSourceRecord {
+export namespace Isic1512Receipt {
   export type PropertyKeys =
-    | 'batchId'
-    | 'certificationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fairLaborVerified'
     | 'governanceStatus'
-    | 'originCountry'
-    | 'sourcedAt'
-    | 'sourceId'
-    | 'supplierName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly usedInBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1512SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CertificationLevel'
-     */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +64,45 @@ export namespace MaterialSourceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FairLaborVerified'
-     */
-    readonly fairLaborVerified: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginCountry'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originCountry: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourcedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly sourcedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplierName'
+     *   display name: 'RootCid'
      */
-    readonly supplierName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace MaterialSourceRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaterialSourceRecord, MaterialSourceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1512Receipt, Isic1512Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialSourceRecord.Props = keyof MaterialSourceRecord.Props,
-  > = $Osdk.Instance<MaterialSourceRecord, OPTIONS, K>;
+    K extends keyof Isic1512Receipt.Props = keyof Isic1512Receipt.Props,
+  > = $Osdk.Instance<Isic1512Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialSourceRecord.Props = keyof MaterialSourceRecord.Props,
+    K extends keyof Isic1512Receipt.Props = keyof Isic1512Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaterialSourceRecord extends $ObjectTypeDefinition {
+export interface Isic1512Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaterialSourceRecord';
-  primaryKeyApiName: 'sourceId';
+  apiName: 'Isic1512Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaterialSourceRecord.ObjectSet;
-    props: MaterialSourceRecord.Props;
-    linksType: MaterialSourceRecord.Links;
-    strictProps: MaterialSourceRecord.StrictProps;
-    requiredProps: 'sourceId';
-    apiName: 'MaterialSourceRecord';
-    description: 'A record tracking the provenance and sourcing transparency of raw leather or synthetic material used in production.';
-    displayName: 'Material Source Record';
+    objectSet: Isic1512Receipt.ObjectSet;
+    props: Isic1512Receipt.Props;
+    linksType: Isic1512Receipt.Links;
+    strictProps: Isic1512Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1512Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1512.';
+    displayName: 'ISIC-1512 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface MaterialSourceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      usedInBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1512SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sourceId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CertificationLevel'
-       */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +199,45 @@ export interface MaterialSourceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FairLaborVerified'
-       */
-      fairLaborVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginCountry'
+       *   display name: 'OntologyVerificationState'
        */
-      originCountry: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourcedAt'
+       *   display name: 'ReceiptId'
        */
-      sourcedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplierName'
+       *   display name: 'RootCid'
        */
-      supplierName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface MaterialSourceRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MaterialSourceRecord';
+    rid: 'ri.Isic1512Receipt';
     status: 'ACTIVE';
-    titleProperty: 'sourceId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaterialSourceRecord = {
+export const Isic1512Receipt = {
   type: 'object',
-  apiName: 'MaterialSourceRecord',
+  apiName: 'Isic1512Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sourceId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaterialSourceRecord',
+    rid: 'ri.Isic1512Receipt',
   },
-} satisfies MaterialSourceRecord & { internalDoNotUseMetadata: { rid: string } } as MaterialSourceRecord;
+} satisfies Isic1512Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1512Receipt;

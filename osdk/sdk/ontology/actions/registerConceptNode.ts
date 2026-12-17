@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerMaterialSource {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batchId: {
-      displayName: 'BatchId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    certificationLevel: {
-      displayName: 'CertificationLevel';
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,40 +53,40 @@ export namespace registerMaterialSource {
       nullable: false;
       type: 'string';
     };
-    fairLaborVerified: {
-      displayName: 'FairLaborVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    originCountry: {
-      displayName: 'OriginCountry';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    sourcedAt: {
-      displayName: 'SourcedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    sourceId: {
-      displayName: 'SourceId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    supplierName: {
-      displayName: 'SupplierName';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +104,16 @@ export namespace registerMaterialSource {
   };
 
   /**
-   * Records the provenance and sourcing transparency of a raw material batch, including supplier, origin country, and fair labor verification status.
+   * Deterministically register a ISIC-1512 concept node from the official codebook.
    */
   export interface Params {
-    readonly batchId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly certificationLevel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +121,17 @@ export namespace registerMaterialSource {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fairLaborVerified?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly originCountry: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly sourcedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly supplierName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace registerMaterialSource {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the provenance and sourcing transparency of a raw material batch, including supplier, origin country, and fair labor verification status.
+     * Deterministically register a ISIC-1512 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerMaterialSource.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerMaterialSource.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records the provenance and sourcing transparency of a raw material batch, including supplier, origin country, and fair labor verification status.
+ * Deterministically register a ISIC-1512 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [batchId]
- * @param {ActionParam.PrimitiveType<"string">} certificationLevel
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"boolean">} [fairLaborVerified]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} originCountry
- * @param {ActionParam.PrimitiveType<"timestamp">} [sourcedAt]
- * @param {ActionParam.PrimitiveType<"string">} sourceId
- * @param {ActionParam.PrimitiveType<"string">} supplierName
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerMaterialSource extends ActionDefinition<registerMaterialSource.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerMaterialSource';
-    description: 'Records the provenance and sourcing transparency of a raw material batch, including supplier, origin country, and fair labor verification status.';
-    displayName: 'Register Material Source';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-1512 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      MaterialSourceRecord: {
+      Isic1512ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerMaterialSource.ParamsDefinition;
-    rid: 'ri.action.register-material-source';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-material-source';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: registerMaterialSource.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'registerMaterialSource';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'register-material-source';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerMaterialSource: registerMaterialSource = {
-  apiName: 'registerMaterialSource',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'register-material-source',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

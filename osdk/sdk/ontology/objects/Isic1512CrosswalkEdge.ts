@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1512ConceptNode } from './Isic1512ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace QualityInspectionRecord {
+export namespace Isic1512CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'defectCount'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasSafetyConcern'
-    | 'inspectedAt'
-    | 'inspectionId'
-    | 'inspectorName'
-    | 'passRate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly inspectedBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1512ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +58,9 @@ export namespace QualityInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DefectCount'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly defectCount: $PropType['integer'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace QualityInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HasSafetyConcern'
+     *   display name: 'MappingRelation'
      */
-    readonly hasSafetyConcern: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly inspectionId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectorName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly inspectorName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassRate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly passRate: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace QualityInspectionRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<QualityInspectionRecord, QualityInspectionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1512CrosswalkEdge, Isic1512CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityInspectionRecord.Props = keyof QualityInspectionRecord.Props,
-  > = $Osdk.Instance<QualityInspectionRecord, OPTIONS, K>;
+    K extends keyof Isic1512CrosswalkEdge.Props = keyof Isic1512CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1512CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityInspectionRecord.Props = keyof QualityInspectionRecord.Props,
+    K extends keyof Isic1512CrosswalkEdge.Props = keyof Isic1512CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface QualityInspectionRecord extends $ObjectTypeDefinition {
+export interface Isic1512CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'QualityInspectionRecord';
-  primaryKeyApiName: 'inspectionId';
+  apiName: 'Isic1512CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: QualityInspectionRecord.ObjectSet;
-    props: QualityInspectionRecord.Props;
-    linksType: QualityInspectionRecord.Links;
-    strictProps: QualityInspectionRecord.StrictProps;
-    requiredProps: 'inspectionId';
-    apiName: 'QualityInspectionRecord';
-    description: 'An inspection record capturing output-quality data for a production batch, including defect counts and pass/fail determination.';
-    displayName: 'Quality Inspection Record';
+    objectSet: Isic1512CrosswalkEdge.ObjectSet;
+    props: Isic1512CrosswalkEdge.Props;
+    linksType: Isic1512CrosswalkEdge.Links;
+    strictProps: Isic1512CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1512CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1512 concepts to external registries.';
+    displayName: 'ISIC-1512 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface QualityInspectionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inspectedBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic1512ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'inspectionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +193,9 @@ export interface QualityInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DefectCount'
+       *   display name: 'CrosswalkEdgeId'
        */
-      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface QualityInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasSafetyConcern'
+       *   display name: 'MappingRelation'
        */
-      hasSafetyConcern: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      inspectionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectorName'
+       *   display name: 'TargetConceptCode'
        */
-      inspectorName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassRate'
+       *   display name: 'TargetSchemeCode'
        */
-      passRate: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface QualityInspectionRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.QualityInspectionRecord';
+    rid: 'ri.Isic1512CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'inspectionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const QualityInspectionRecord = {
+export const Isic1512CrosswalkEdge = {
   type: 'object',
-  apiName: 'QualityInspectionRecord',
+  apiName: 'Isic1512CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'inspectionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.QualityInspectionRecord',
+    rid: 'ri.Isic1512CrosswalkEdge',
   },
-} satisfies QualityInspectionRecord & { internalDoNotUseMetadata: { rid: string } } as QualityInspectionRecord;
+} satisfies Isic1512CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1512CrosswalkEdge;
