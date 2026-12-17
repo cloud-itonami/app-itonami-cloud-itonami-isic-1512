@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { MaintenanceSchedule } from './MaintenanceSchedule.js';
+import type { Isic1512ConceptNode } from './Isic1512ConceptNode.js';
+import type { Isic1512Receipt } from './Isic1512Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CuttingStitchingLine {
+export namespace Isic1512SchemeEntry {
   export type PropertyKeys =
-    | 'batchId'
-    | 'capacityPerHour'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastMaintenanceAt'
-    | 'lineId'
-    | 'lineName'
-    | 'plantLocation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly maintenanceSchedules: MaintenanceSchedule.ObjectSet;
-    readonly productionLine: $SingleLinkAccessor<ProductionBatch>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic1512ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic1512Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapacityPerHour'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityPerHour: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +88,33 @@ export namespace CuttingStitchingLine {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'RevisionLabel'
      */
-    readonly lineId: $PropType['string'];
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineName'
+     *   display name: 'SchemeCode'
      */
-    readonly lineName: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlantLocation'
+     *   display name: 'SchemeEntryId'
      */
-    readonly plantLocation: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace CuttingStitchingLine {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CuttingStitchingLine, CuttingStitchingLine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1512SchemeEntry, Isic1512SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CuttingStitchingLine.Props = keyof CuttingStitchingLine.Props,
-  > = $Osdk.Instance<CuttingStitchingLine, OPTIONS, K>;
+    K extends keyof Isic1512SchemeEntry.Props = keyof Isic1512SchemeEntry.Props,
+  > = $Osdk.Instance<Isic1512SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CuttingStitchingLine.Props = keyof CuttingStitchingLine.Props,
+    K extends keyof Isic1512SchemeEntry.Props = keyof Isic1512SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CuttingStitchingLine extends $ObjectTypeDefinition {
+export interface Isic1512SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CuttingStitchingLine';
-  primaryKeyApiName: 'lineId';
+  apiName: 'Isic1512SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CuttingStitchingLine.ObjectSet;
-    props: CuttingStitchingLine.Props;
-    linksType: CuttingStitchingLine.Links;
-    strictProps: CuttingStitchingLine.StrictProps;
-    requiredProps: 'lineId';
-    apiName: 'CuttingStitchingLine';
-    description: 'A physical production line (cutting, skiving, stitching, assembling, finishing stations) used in luggage goods manufacturing.';
-    displayName: 'Cutting/Stitching Line';
+    objectSet: Isic1512SchemeEntry.ObjectSet;
+    props: Isic1512SchemeEntry.Props;
+    linksType: Isic1512SchemeEntry.Links;
+    strictProps: Isic1512SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic1512SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-1512).';
+    displayName: 'ISIC-1512 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +166,39 @@ export interface CuttingStitchingLine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceSchedules: $ObjectMetadata.Link<MaintenanceSchedule, true>;
-      productionLine: $ObjectMetadata.Link<ProductionBatch, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic1512ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic1512Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lineId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalParentScheme'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapacityPerHour'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityPerHour: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +226,33 @@ export interface CuttingStitchingLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'RevisionLabel'
        */
-      lineId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineName'
+       *   display name: 'SchemeCode'
        */
-      lineName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlantLocation'
+       *   display name: 'SchemeEntryId'
        */
-      plantLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface CuttingStitchingLine extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CuttingStitchingLine';
+    rid: 'ri.Isic1512SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'lineId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CuttingStitchingLine = {
+export const Isic1512SchemeEntry = {
   type: 'object',
-  apiName: 'CuttingStitchingLine',
+  apiName: 'Isic1512SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lineId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CuttingStitchingLine',
+    rid: 'ri.Isic1512SchemeEntry',
   },
-} satisfies CuttingStitchingLine & { internalDoNotUseMetadata: { rid: string } } as CuttingStitchingLine;
+} satisfies Isic1512SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic1512SchemeEntry;
